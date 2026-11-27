@@ -18,6 +18,11 @@ TEXT = (
 
 
 def main() -> None:
+    # The gate requires 1-1000 characters, not only whitespace: enforce
+    # the contract here so a later edit of TEXT fails loudly instead of
+    # submitting an invalid entry.
+    if not 1 <= len(TEXT) <= 1000 or not TEXT.strip():
+        raise ValueError("entry text must be 1-1000 characters, not only whitespace")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
